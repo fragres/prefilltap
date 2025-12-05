@@ -77,6 +77,10 @@ class Probe:
                     headers=headers, json=body,
                 ) as r:
                     result.raw_status = r.status_code
+                    from .server_hints import parse_queue_ms
+                    qms = parse_queue_ms(dict(r.headers))
+                    if qms is not None:
+                        result.inter_token_times_ms.insert(0, -qms)  # sentinel
                     async for chunk in r.aiter_lines():
                         if not chunk:
                             continue
