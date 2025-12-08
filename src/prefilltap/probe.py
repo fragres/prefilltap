@@ -20,6 +20,7 @@ class ProbeResult:
     inter_token_times_ms: list[float] = field(default_factory=list)
     raw_status: int = 0
     error: str | None = None
+    queue_ms_hint: float | None = None
 
     @property
     def ttft_ms(self) -> float | None:
@@ -78,9 +79,7 @@ class Probe:
                 ) as r:
                     result.raw_status = r.status_code
                     from .server_hints import parse_queue_ms
-                    qms = parse_queue_ms(dict(r.headers))
-                    if qms is not None:
-                        result.inter_token_times_ms.insert(0, -qms)  # sentinel
+                    result.queue_ms_hint = parse_queue_ms(dict(r.headers))
                     async for chunk in r.aiter_lines():
                         if not chunk:
                             continue
