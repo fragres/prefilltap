@@ -39,7 +39,7 @@ async def sweep(
             errs = len(results) - len(ok)
             totals = [r.total_ms for r in ok] or [0.0]
             ttfts = [r.ttft_ms for r in ok if r.ttft_ms is not None] or [0.0]
-            tps = [r.tokens_per_sec for r in ok if r.tokens_per_sec] or [0.0]
+            tps = [r.tokens_per_sec for r in ok if r.tokens_per_sec is not None and r.tokens_per_sec > 0] or [0.0]
             out.append(SweepPoint(
                 input_tokens=L, concurrency=C, n_samples=n_samples,
                 p50_total_ms=_pct(totals, 50), p95_total_ms=_pct(totals, 95),
