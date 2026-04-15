@@ -74,7 +74,7 @@ Because the fixes are completely different. A serving stack with 90% prefill
 time wants chunked prefill or a smaller model. A stack with 90% decode time
 wants speculative decoding, lower precision, or a bigger batch size. A stack
 with 90% queue time doesn't need any model changes — it needs more replicas.
-Optimizing the wrong phase is the most common waste of engineering time I see.
+Optimizing the wrong phase is the most common waste of engineering time I see in serving infra.
 
 ## What it doesn't do
 
